@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abdelkarim Ouaha Kabouri — Portfolio</title>
   <meta name="description" content="Portfolio d'Abdelkarim Ouaha Kabouri, étudiant en informatique à l'Université Paul Sabatier (Toulouse).">
+  <meta name="theme-color" content="#050906">
+
+  <!-- Polices : Inter (texte) et JetBrains Mono (titres "code") -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,14 +19,14 @@
   <!-- ========== EN-TÊTE ========== -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#accueil" class="logo">AOK</a>
+      <a href="#accueil" class="logo mono">&lt;AOK /&gt;</a>
       <nav class="nav">
         <a href="#apropos"><span lang="fr">À propos</span><span lang="en">About</span></a>
         <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
         <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Changer de langue / Switch language">EN</button>
+      <button id="lang-toggle" class="lang-btn mono" type="button" aria-label="Changer de langue / Switch language">EN</button>
     </div>
   </header>
 
@@ -28,13 +35,16 @@
     <!-- ========== ACCUEIL ========== -->
     <section id="accueil" class="hero">
       <div class="container">
-        <p class="hero-hello">
-          <span lang="fr">Bonjour, je suis</span><span lang="en">Hi, I'm</span>
+        <p class="hero-hello mono">
+          <span class="prompt">&gt;</span>
+          <span lang="fr">bonjour, je suis</span><span lang="en">hello, I'm</span>
         </p>
-        <h1>Abdelkarim Ouaha Kabouri</h1>
-        <p class="hero-role">
-          <span lang="fr">Étudiant en informatique (L2) · Développeur full-stack en devenir</span>
-          <span lang="en">Computer Science student (2nd year) · Aspiring full-stack developer</span>
+        <h1 class="name">Abdelkarim Ouaha Kabouri</h1>
+        <!-- Ce texte est écrit lettre par lettre par script.js, dans la langue choisie -->
+        <p class="hero-role mono">
+          <span id="texte-tape"
+                data-fr="Étudiant en informatique (L2) · Développeur full-stack en devenir"
+                data-en="Computer Science student (2nd year) · Aspiring full-stack developer"></span><span class="cursor" aria-hidden="true">_</span>
         </p>
         <div class="hero-buttons">
           <a href="#projets" class="btn btn-primary">
@@ -49,8 +59,8 @@
 
     <!-- ========== À PROPOS ========== -->
     <section id="apropos" class="section">
-      <div class="container">
-        <h2><span lang="fr">À propos</span><span lang="en">About me</span></h2>
+      <div class="container reveal">
+        <h2><span class="num mono">01.</span> <span lang="fr">À propos</span><span lang="en">About me</span></h2>
         <p lang="fr">
           Je suis en deuxième année de licence informatique à l'Université Paul Sabatier, à Toulouse.
           J'aime construire des projets concrets, du back-end à l'interface. En ce moment, je m'intéresse
@@ -68,10 +78,10 @@
     <!-- ========== PROJETS ========== -->
     <section id="projets" class="section section-alt">
       <div class="container">
-        <h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2>
+        <h2 class="reveal"><span class="num mono">02.</span> <span lang="fr">Projets</span><span lang="en">Projects</span></h2>
         <div class="cards">
 
-          <article class="card">
+          <article class="card reveal">
             <h3>Sabeel</h3>
             <p lang="fr">
               Plateforme de gestion scolaire gratuite pour les associations éducatives :
@@ -89,7 +99,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card reveal">
             <h3><span lang="fr">Ce portfolio</span><span lang="en">This portfolio</span></h3>
             <p lang="fr">
               Site personnel bilingue, codé à la main sans framework et hébergé sur GitHub Pages.
@@ -100,12 +110,12 @@
             <ul class="tags">
               <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
             </ul>
-            <a href="https://github.com/Anvvkin/Anvvkin.github.io" class="card-link" target="_blank" rel="noopener">
-              <span lang="fr">Voir le code →</span><span lang="en">View code →</span>
+            <a href="https://github.com/Anvvkin/Anvvkin.github.io" class="card-link mono" target="_blank" rel="noopener">
+              <span lang="fr">voir le code →</span><span lang="en">view code →</span>
             </a>
           </article>
 
-          <article class="card card-soon">
+          <article class="card card-soon reveal">
             <h3><span lang="fr">Bientôt…</span><span lang="en">Coming soon…</span></h3>
             <p lang="fr">D'autres projets arrivent : data, infrastructure, réseau.</p>
             <p lang="en">More projects on the way: data, infrastructure, networking.</p>
@@ -118,22 +128,22 @@
     <!-- ========== COMPÉTENCES ========== -->
     <section id="competences" class="section">
       <div class="container">
-        <h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
+        <h2 class="reveal"><span class="num mono">03.</span> <span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
         <div class="skills">
-          <div class="skill-group">
-            <h3><span lang="fr">Langages</span><span lang="en">Languages</span></h3>
+          <div class="skill-group reveal">
+            <h3 class="mono"><span lang="fr">// langages</span><span lang="en">// languages</span></h3>
             <ul class="tags">
               <li>C</li><li>Java</li><li>Python</li><li>OCaml</li><li>TypeScript / JavaScript</li><li>SQL</li><li>HTML / CSS</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3>Web</h3>
+          <div class="skill-group reveal">
+            <h3 class="mono">// web</h3>
             <ul class="tags">
               <li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3><span lang="fr">Outils</span><span lang="en">Tools</span></h3>
+          <div class="skill-group reveal">
+            <h3 class="mono"><span lang="fr">// outils</span><span lang="en">// tools</span></h3>
             <ul class="tags">
               <li>Git / GitHub</li><li>Linux / WSL2</li><li>VS Code</li><li>NetBeans</li>
               <li><span lang="fr">Why3 (vérification formelle)</span><span lang="en">Why3 (formal verification)</span></li>
@@ -146,13 +156,13 @@
 
     <!-- ========== CONTACT ========== -->
     <section id="contact" class="section section-alt">
-      <div class="container">
-        <h2>Contact</h2>
+      <div class="container reveal">
+        <h2><span class="num mono">04.</span> Contact</h2>
         <p lang="fr">Une question, un stage, un projet ? Écrivez-moi.</p>
         <p lang="en">A question, an internship, a project? Get in touch.</p>
-        <ul class="contact-list">
+        <ul class="contact-list mono">
           <li><a href="mailto:ouahakarim.pro@gmail.com">ouahakarim.pro@gmail.com</a></li>
-          <li><a href="https://github.com/Anvvkin" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/Anvvkin" target="_blank" rel="noopener">github.com/Anvvkin</a></li>
           <!-- LinkedIn : à ajouter une fois le compte récupéré -->
         </ul>
       </div>
@@ -162,7 +172,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 Abdelkarim Ouaha Kabouri</p>
+      <p class="mono">© 2026 Abdelkarim Ouaha Kabouri</p>
     </div>
   </footer>
 
