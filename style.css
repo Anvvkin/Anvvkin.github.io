@@ -1,13 +1,18 @@
-/* ========== BASES ========== */
+/* ========== PALETTE ET BASES ==========
+   Ambiance sombre "tech" : noir teinté de vert, accent émeraude, texte argenté. */
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f4f6fa;
-  --text: #1c2230;
-  --muted: #5b6475;
-  --accent: #2f5bea;
-  --accent-dark: #2346b8;
-  --border: #e2e6ee;
+  --bg: #050906;
+  --bg-alt: #08100a;
+  --surface: #0c160f;
+  --text: #d6e0d9;
+  --muted: #8b9b90;
+  --accent: #2fd66b;
+  --accent-light: #6dfb9c;
+  --accent-glow: rgba(47, 214, 107, 0.35);
+  --border: #18281d;
   --radius: 12px;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 
 * {
@@ -21,19 +26,36 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-text);
   color: var(--text);
   background: var(--bg);
-  line-height: 1.6;
+  line-height: 1.65;
+  /* Halo vert en haut à droite + fine grille en fond */
+  background-image:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(47, 214, 107, 0.14), transparent 70%),
+    linear-gradient(rgba(47, 214, 107, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 214, 107, 0.035) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
 a {
   color: var(--accent);
   text-decoration: none;
+  transition: color 0.2s;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--accent-light);
+}
+
+.mono {
+  font-family: var(--font-mono);
 }
 
 .container {
@@ -53,8 +75,8 @@ html[lang="en"] body [lang="fr"] {
 .header {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 9, 6, 0.8);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   z-index: 10;
 }
@@ -67,113 +89,170 @@ html[lang="en"] body [lang="fr"] {
 }
 
 .logo {
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--text);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent-glow);
 }
 
 .nav {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   margin-left: auto;
 }
 
 .nav a {
   color: var(--muted);
   font-weight: 500;
+  font-size: 0.95rem;
 }
 
 .nav a:hover {
   color: var(--accent);
-  text-decoration: none;
 }
 
 .lang-btn {
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
   font-weight: 600;
+  font-size: 0.85rem;
   padding: 6px 12px;
   border-radius: 8px;
   cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .lang-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 
 /* ========== ACCUEIL ========== */
 .hero {
-  padding: 120px 0 100px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.hero .container {
+  width: 100%; /* aligne le contenu sur le logo de l'en-tête */
 }
 
 .hero-hello {
   color: var(--accent);
-  font-weight: 600;
+  font-size: 1rem;
 }
 
-.hero h1 {
-  font-size: clamp(2.2rem, 6vw, 3.5rem);
-  line-height: 1.15;
-  margin: 8px 0 16px;
+.prompt {
+  margin-right: 6px;
+}
+
+/* Nom en dégradé argenté avec un léger reflet vert */
+.name {
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 12px 0 20px;
+  background: linear-gradient(180deg, #f2f7f3 0%, #b9c6bd 55%, #7f9486 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(47, 214, 107, 0.18));
 }
 
 .hero-role {
-  font-size: 1.2rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
   color: var(--muted);
-  max-width: 600px;
+  max-width: 640px;
+  min-height: 3.4em; /* évite que la page "saute" pendant l'écriture */
+}
+
+.cursor {
+  color: var(--accent);
+  animation: clignote 1s steps(1) infinite;
+}
+
+@keyframes clignote {
+  50% { opacity: 0; }
 }
 
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
+  gap: 14px;
+  margin-top: 36px;
 }
 
 .btn {
   display: inline-block;
-  padding: 12px 22px;
+  padding: 12px 24px;
   border-radius: 10px;
   font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn:hover {
-  text-decoration: none;
+  transform: translateY(-2px);
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .btn-primary:hover {
-  background: var(--accent-dark);
+  background: var(--accent-light);
+  color: var(--bg);
+  box-shadow: 0 0 32px var(--accent-glow);
 }
 
 .btn-secondary {
-  border: 1px solid var(--border);
-  color: var(--text);
+  border: 1px solid var(--accent);
+  color: var(--accent);
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(47, 214, 107, 0.08);
+  color: var(--accent-light);
 }
 
 /* ========== SECTIONS ========== */
 .section {
-  padding: 80px 0;
+  padding: 96px 0;
 }
 
 .section-alt {
-  background: var(--bg-alt);
+  background: rgba(8, 16, 10, 0.7);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .section h2 {
-  font-size: 1.8rem;
-  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.9rem;
+  margin-bottom: 28px;
+}
+
+/* Petite ligne verte après le titre */
+.section h2::after {
+  content: "";
+  flex: 1;
+  max-width: 260px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.num {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 400;
 }
 
 .section p {
@@ -185,31 +264,45 @@ html[lang="en"] body [lang="fr"] {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background: var(--bg);
+  gap: 14px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 26px;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 0 28px rgba(47, 214, 107, 0.15);
 }
 
 .card h3 {
   font-size: 1.2rem;
+  color: #eef4ef;
 }
 
 .card-link {
   margin-top: auto;
   font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .card-soon {
   border-style: dashed;
   background: transparent;
+}
+
+.card-soon:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 /* ========== ÉTIQUETTES ========== */
@@ -221,32 +314,36 @@ html[lang="en"] body [lang="fr"] {
 }
 
 .tags li {
-  font-size: 0.85rem;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-light);
+  background: rgba(47, 214, 107, 0.08);
+  border: 1px solid rgba(47, 214, 107, 0.22);
+  border-radius: 6px;
+  padding: 3px 10px;
 }
 
 /* ========== COMPÉTENCES ========== */
 .skills {
   display: grid;
-  gap: 28px;
+  gap: 30px;
 }
 
 .skill-group h3 {
-  font-size: 1rem;
-  margin-bottom: 10px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 12px;
 }
 
 /* ========== CONTACT ========== */
 .contact-list {
   list-style: none;
-  margin-top: 20px;
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-weight: 600;
+  gap: 10px;
+  font-size: 1rem;
 }
 
 /* ========== PIED DE PAGE ========== */
@@ -254,8 +351,37 @@ html[lang="en"] body [lang="fr"] {
   padding: 32px 0;
   text-align: center;
   color: var(--muted);
-  font-size: 0.9rem;
-  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+/* ========== APPARITION AU DÉFILEMENT ==========
+   La classe "js" est ajoutée par script.js : sans JavaScript, tout reste visible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect des réglages "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cursor {
+    animation: none;
+  }
 }
 
 /* ========== MOBILE ========== */
@@ -268,7 +394,11 @@ html[lang="en"] body [lang="fr"] {
     margin-left: auto;
   }
 
-  .hero {
-    padding: 80px 0 64px;
+  .section {
+    padding: 72px 0;
+  }
+
+  .section h2 {
+    font-size: 1.6rem;
   }
 }
